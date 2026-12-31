@@ -34,7 +34,7 @@ export function MenuDialog({ ref }: { ref: Ref<HTMLDialogElement> }) {
     >
       <div className="relative flex h-full">
         <div className="absolute inset-y-0 right-0 w-1/2 animate-fade [animation-delay:0.1s] max-md:hidden">
-          <LoopVideo name="headline" className="size-full object-cover" />
+          <LoopVideo name="menu" className="size-full object-cover" />
         </div>
 
         <div className="gutter absolute inset-x-0 top-0 z-10 flex items-center gap-2.5 pt-5">
