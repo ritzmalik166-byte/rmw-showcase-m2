@@ -14,26 +14,36 @@ const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 
 export const contact = {
   address,
+  mapHref,
   // Assumes the phone number is also on WhatsApp.
   whatsappHref: `https://wa.me/${phone.replace(/\D/g, "")}`,
 };
 
-/** An entry without an `href` shows as plain text until its address is known. */
-export type SiteLink = { label: string; href?: string };
+const phoneHref = `tel:${phone.replaceAll(" ", "")}`;
+const emailHref = `mailto:${email}`;
+const instagramHref = "https://www.instagram.com/weare4design/";
 
-export const contactLinks: (SiteLink & { note: string })[] = [
-  { label: phone, note: "Call", href: `tel:${phone.replaceAll(" ", "")}` },
-  { label: email, note: "Mail", href: `mailto:${email}` },
-  { label: "Instagram", note: "Follow" },
+export const contactLinks = [
+  { label: phone, note: "Call", href: phoneHref },
+  { label: email, note: "Mail", href: emailHref },
+  { label: "Instagram", note: "Follow", href: instagramHref },
   { label: "Find us", note: "Location", href: mapHref },
 ];
 
-export const privacyPolicy: SiteLink = { label: "Privacy policy" };
+export const socialLinks = [
+  { label: "IN", name: "Instagram", href: instagramHref },
+  { label: "PH", name: "Phone", href: phoneHref },
+  { label: "EM", name: "Email", href: emailHref },
+];
+
+/** Shows as plain text until the page exists and `href` is set. */
+export const privacyPolicy: { label: string; href?: string } = { label: "Privacy policy" };
 
 export const navigation = [
-  { label: "Work", href: "/#work" },
-  { label: "What we do", href: "/#services" },
-  { label: "About", href: "/#about" },
-  { label: "Recognition", href: "/#numbers" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Work", hash: "#work" },
+  { label: "What we do", hash: "#services" },
+  { label: "Who we work with", hash: "#clients" },
+  { label: "About", hash: "#about" },
+  { label: "Recognition", hash: "#numbers" },
+  { label: "Contact", hash: "#contact" },
 ];

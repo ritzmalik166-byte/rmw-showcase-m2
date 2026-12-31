@@ -1,38 +1,48 @@
-import { LoopVideo } from "@/components/ui/LoopVideo";
-import { TextLink } from "@/components/ui/TextLink";
+import { MagText } from "@/components/motion/MagText";
+import { RevealLine } from "@/components/motion/RevealLine";
+import { RollText } from "@/components/motion/RollText";
 import { brand, contact, contactLinks, privacyPolicy } from "@/config/site";
+import { SocialLinks } from "./SocialLinks";
 
+/** One screen tall and see-through, so the page's pinned film shows behind it. */
 export function Footer() {
   return (
-    <footer
-      id="contact"
-      className="relative isolate flex min-h-svh scroll-mt-0 flex-col bg-ink px-5 pt-5 text-white"
-    >
-      <LoopVideo name="forest" className="absolute inset-0 -z-10 size-full object-cover" />
-
-      <h2 className="label font-semibold">Get in touch</h2>
-      <address className="mt-2 not-italic">
-        <ul>
+    <footer id="contact" className="relative z-10 flex h-screen min-h-[480px] flex-col gap-2.5 overflow-hidden text-white">
+      <h2 className="label gutter pt-5">Get in touch</h2>
+      <address className="gutter not-italic">
+        <ul className="flex flex-col gap-2.5">
           {contactLinks.map(({ label, note, href }) => (
-            <li key={label} className="flex items-start gap-2">
-              <TextLink href={href} className="title-contact decoration-2 underline-offset-8">
-                {label}
-              </TextLink>
-              <span className="label mt-[0.6em] font-semibold max-sm:text-[10px]">{note}</span>
+            <li key={label}>
+              <a
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noreferrer" : undefined}
+                className="flex w-max items-start gap-2.5"
+              >
+                <MagText text={label} className="title-contact" />
+                <span className="label leading-[2] tracking-normal">{note}</span>
+              </a>
             </li>
           ))}
         </ul>
-        <p className="label mt-2 leading-[1.5] tracking-normal font-semibold">{contact.address}</p>
+        <p className="label mt-2.5 leading-[2] tracking-normal">{contact.address}</p>
       </address>
 
-      <div className="label mt-auto pt-16 tracking-normal font-semibold">
-        <div className="grid gap-x-5 gap-y-4 border-t border-white py-5 max-md:pr-16 md:grid-cols-[1fr_auto_1fr]">
-          <p className="leading-[1.3]">© {brand.year} 4design. All rights reserved. Find us.</p>
-          <p className="leading-[1.3]">IN, PH, EM</p>
-          <div className="flex gap-x-10 leading-[1.3] md:justify-end lg:gap-x-[98px]">
-            <TextLink href={privacyPolicy.href}>{privacyPolicy.label}</TextLink>
-            <p>©{brand.year}</p>
+      <div className="absolute inset-x-0 bottom-25 flex flex-col gap-5 px-[15px] md:bottom-5 lg:px-5">
+        <RevealLine className="bg-paper" />
+        <div className="flex items-center gap-5">
+          <div className="animate-fade [animation-delay:0.5s] max-lg:hidden">
+            <RollText href={contact.mapHref}>{`© ${brand.year} 4design. All rights reserved. Find us.`}</RollText>
           </div>
+          <SocialLinks className="flex-[1_0_0px]" />
+          <p className="label flex-[1_0_0px] text-center max-lg:leading-[2] max-lg:tracking-normal lg:w-[238px] lg:flex-none lg:text-right">
+            {privacyPolicy.href ? (
+              <a href={privacyPolicy.href} className="hover:text-[#08f] hover:underline">{privacyPolicy.label}</a>
+            ) : (
+              privacyPolicy.label
+            )}
+          </p>
+          <p className="label w-[121px] text-right max-lg:hidden">©{brand.year}</p>
         </div>
       </div>
     </footer>

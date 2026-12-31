@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { TextLink } from "@/components/ui/TextLink";
+import { RollText } from "@/components/motion/RollText";
 
 type CopyBlockProps = { children: ReactNode; readMoreHref?: string; className?: string };
 
@@ -7,10 +7,10 @@ type CopyBlockProps = { children: ReactNode; readMoreHref?: string; className?: 
 export function CopyBlock({ children, readMoreHref, className = "" }: CopyBlockProps) {
   return (
     <div className={`flex flex-col ${className}`}>
-      <div className="copy-lg flex flex-col gap-5 lg:pl-[15px]">{children}</div>
-      <TextLink href={readMoreHref} className="label self-end">
+      {children}
+      <RollText href={readMoreHref} className="mb-px self-end">
         Read more
-      </TextLink>
+      </RollText>
     </div>
   );
 }

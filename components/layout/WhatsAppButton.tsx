@@ -7,8 +7,9 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed right-10 bottom-10 z-30 grid size-11 place-items-center rounded-full bg-whatsapp shadow-[0_4px_24px_rgb(0_0_0/0.18)] max-md:right-5 max-md:bottom-5"
+      className="group fixed right-10 bottom-10 z-30 size-11 animate-pop-in rounded-full shadow-[1px_1px_32px_1px_#01010340] active:shadow-none"
     >
+      <span className="grid size-full place-items-center rounded-full bg-whatsapp transition-transform duration-400 ease-pop group-hover:scale-120 group-active:scale-80">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" aria-hidden="true">
         <path d="M1.2 22.8l1.5-5.4A10.8 10.8 0 1 1 6.6 21.300z" strokeWidth="2" strokeLinejoin="round" />
         <path
@@ -17,6 +18,7 @@ export function WhatsAppButton() {
           stroke="none"
         />
       </svg>
+      </span>
     </a>
   );
 }

@@ -1,25 +1,47 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @theme {
+  /* Phone below 810px, tablet from 810px, desktop from 1200px. */
+  --breakpoint-md: 50.625rem;
+  --breakpoint-lg: 75rem;
+
   --color-paper: #f6f3ec;
-  --color-ink: #000000;
+  --color-ink: #010103;
   --color-caption: #333333;
-  --color-whatsapp: #4dcb5b;
+  --color-whatsapp: #4ccb5a;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-line: cubic-bezier(0.25, 1, 0.5, 1);
+  /* Springs sampled into curves: the header (stiffness 400, damping 35) and the WhatsApp button. */
+  --ease-header: linear(0, 0.068, 0.214, 0.38, 0.535, 0.667, 0.771, 0.849, 0.905, 0.943, 0.969, 0.985, 0.994, 1, 1.002, 1.003, 1.003, 1.003, 1.002, 1.002, 1.001, 1.001, 1.001, 1, 1);
+  --ease-pop: linear(0, 0.053, 0.176, 0.325, 0.474, 0.609, 0.724, 0.815, 0.884, 0.934, 0.969, 0.991, 1.005, 1.012, 1.015, 1.015, 1.014, 1.012, 1.009, 1.007, 1.005, 1.004, 1.002, 1.001, 1);
+
+  --animate-rise: rise 1.5s var(--ease-expo) both;
+  --animate-fade: fade 0.6s linear both;
+  --animate-pop-in: pop-in 0.4s cubic-bezier(0.44, 0, 0.49, 1.51) both;
+
+  @keyframes rise {
+    from {
+      transform: translateY(var(--rise-from, 90px));
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
 }
 
 @theme inline {
   --font-sans: var(--font-switzer);
   --font-mono: var(--font-azeret);
-}
-
-html {
-  scroll-padding-top: 5rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
 }
 
 body {
@@ -32,7 +54,45 @@ body {
   outline-offset: 4px;
 }
 
-/* Type styles, sized for the 1905px design and fluid below it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Page side padding. */
+@utility gutter {
+  padding-inline: 15px;
+
+  @variant md {
+    padding-inline: 20px;
+  }
+}
+
+/* Two stacked copies of a label in a one-line window; hovering rolls to the second one. */
+@utility roll {
+  display: block;
+  width: max-content;
+  height: 13px;
+  overflow: hidden;
+
+  & > span {
+    display: block;
+  }
+
+  @media (hover: hover) {
+    &:hover > span {
+      transform: translateY(-13px);
+      transition: transform 1s var(--ease-expo);
+    }
+  }
+}
+
 @utility label {
   font-family: var(--font-azeret);
   font-size: 13px;
@@ -44,39 +104,66 @@ body {
 @utility caption {
   font-family: var(--font-azeret);
   font-size: 10px;
-  line-height: 1.4;
+  line-height: 1;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
 
 @utility title-hero {
-  font-size: clamp(1.5rem, 8.2vw, 3rem);
+  font-size: min(24px, 10.4167vw - 3.125px);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 
+  @variant md {
+    font-size: 46px;
+  }
   @variant lg {
-    font-size: clamp(3rem, 3.75vw, 4.5rem);
+    font-size: 70px;
   }
 }
 
 @utility title-section {
-  font-size: clamp(2.5rem, 4.2vw, 5rem);
-  font-kerning: none;
+  font-size: 51px;
   line-height: 1;
   letter-spacing: -0.03em;
   text-transform: uppercase;
+
+  @variant md {
+    font-size: 64px;
+  }
+  @variant lg {
+    font-size: 80px;
+  }
 }
 
 @utility title-contact {
-  font-size: clamp(1.4rem, 7.2vw, 3rem);
-  font-kerning: none;
-  line-height: 1.16;
+  font-size: min(32px, 10.6383vw - 7.55319px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.0625em;
+  text-transform: uppercase;
+
+  @variant md {
+    font-size: 70px;
+    letter-spacing: -0.04em;
+  }
+  @variant lg {
+    font-size: 80px;
+    font-weight: 400;
+    letter-spacing: -0.05em;
+  }
+}
+
+/* Shrinks with the window height so every link fits on short screens. */
+@utility title-menu {
+  font-size: clamp(14px, 8vh - 15.76px, 28px);
+  line-height: 1;
   letter-spacing: -0.03em;
   text-transform: uppercase;
 
-  @variant lg {
-    font-size: clamp(3rem, 4.07vw, 4.85rem);
+  @variant md {
+    font-size: clamp(14px, 8vh - 15.76px, 40px);
   }
 }
 
@@ -88,8 +175,15 @@ body {
 }
 
 @utility copy-lg {
-  font-size: clamp(1.125rem, 1.16vw, 1.375rem);
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.01em;
+
+  @variant md {
+    font-size: 18px;
+  }
+  @variant lg {
+    font-size: 22px;
+  }
 }

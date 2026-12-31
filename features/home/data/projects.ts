@@ -7,7 +7,10 @@ type Media =
 export type Project = Media & {
   caption: string;
   alt: string;
+  /** Takes two columns on desktop. */
   wide?: boolean;
+  /** Takes two columns on tablet as well. */
+  wideOnTablet?: boolean;
   /** Add once the case study page exists. */
   href?: string;
 };
@@ -15,9 +18,9 @@ export type Project = Media & {
 /** Set to the case study index once it exists. */
 export const allWorkHref: string | undefined = undefined;
 
-/** Each desktop row holds four columns; wide projects take two of them. */
+/** Rows hold four columns on desktop, three on tablet and one on phones. */
 export const projects: Project[] = [
-  { image: "trevana.webp", wide: true, caption: "Trevana - Luxury apartments, Delhi NCR", alt: "Trevana Residences logo over a child lying in long grass" },
+  { image: "trevana.webp", wide: true, wideOnTablet: true, caption: "Trevana - Luxury apartments, Delhi NCR", alt: "Trevana Residences logo over a child lying in long grass" },
   { image: "splendid-homes.avif", caption: "Splendid Homes - Luxury interiors", alt: "Splendid Homes sign on a stone facade" },
   { image: "migos.avif", caption: "Migos - Mediterranean restaurant, Mumbai", alt: "Gold Migos logo on burnt orange" },
 
@@ -33,7 +36,7 @@ export const projects: Project[] = [
   { image: "ottimo.avif", caption: "Ottimo — Real estate branding, New Delhi", alt: "Glossy pink Ottimo symbol" },
 
   { image: "group-108.avif", caption: "Group 108 — Real estate corporate branding", alt: "Group 108 logo over glass towers" },
-  { image: "swasti.avif", wide: true, caption: "Swasti", alt: "Swasti logo with green mandala patterns" },
+  { image: "swasti.avif", wide: true, caption: "Swasti — Restaurant branding, New Delhi", alt: "Swasti logo with green mandala patterns" },
   { image: "khan-chacha.avif", caption: "Khan Chacha —Restaurant rebranding, Delhi", alt: "Khan Chacha round logos in red and cream" },
 
   { image: "whatr.avif", wide: true, caption: "Responsible Whatr — Consumer branding", alt: "Responsible Whatr logo over deep blue water" },

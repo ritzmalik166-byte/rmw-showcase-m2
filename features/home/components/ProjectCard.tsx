@@ -1,19 +1,23 @@
 import Image from "next/image";
+import Link from "next/link";
 import { LoopVideo } from "@/components/ui/LoopVideo";
-import { TextLink } from "@/components/ui/TextLink";
 import type { Project } from "../data/projects";
 
-/** Wide cards fill two columns. Cards with an `href` swap their caption for "View project" on hover. */
+const swap = "transition-opacity duration-350 ease-expo";
+
+/** On hover the caption fades into "View project". */
 export function ProjectCard({ project }: { project: Project }) {
-  const { caption, alt, wide, href } = project;
+  const { caption, alt, wide, wideOnTablet, href } = project;
 
   const card = (
-    <figure className="group">
-      <figcaption className="caption mb-3 text-caption lg:mb-[18px] lg:max-2xl:flex lg:max-2xl:min-h-[2.8em] lg:max-2xl:items-end">
-        <span className={href ? "group-hover:hidden" : ""}>{caption}</span>
-        {href && <span className="hidden group-hover:inline">View project</span>}
+    <figure className="group flex flex-col gap-4">
+      <figcaption className="caption relative min-h-[13px] text-caption">
+        <span className={`block group-hover:opacity-0 ${swap}`}>{caption}</span>
+        <span aria-hidden="true" className={`absolute top-0 left-0 opacity-0 group-hover:opacity-100 ${swap}`}>
+          View project
+        </span>
       </figcaption>
-      <div className="relative aspect-[923/519] overflow-hidden bg-ink/5">
+      <div className="relative aspect-video overflow-hidden">
         {"video" in project ? (
           <LoopVideo name={project.video} type="webm" label={alt} className="absolute inset-0 size-full object-cover" />
         ) : (
@@ -25,8 +29,8 @@ export function ProjectCard({ project }: { project: Project }) {
   );
 
   return (
-    <li className={wide ? "sm:col-span-2" : ""}>
-      {href ? <TextLink href={href} className="block hover:no-underline">{card}</TextLink> : card}
+    <li className={`${wideOnTablet ? "md:col-span-2" : ""} ${wide ? "lg:col-span-2" : ""}`}>
+      {href ? <Link href={href} className="block">{card}</Link> : card}
     </li>
   );
 }

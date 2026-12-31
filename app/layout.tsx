@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Azeret_Mono } from "next/font/google";
 import localFont from "next/font/local";
-import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "./globals.css";
 
 const switzer = localFont({
@@ -29,9 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${switzer.variable} ${azeret.variable} antialiased`}>
       <body className="font-sans">
+        <SmoothScroll />
         <Header />
-        <main>{children}</main>
-        <Footer />
+        {children}
         <WhatsAppButton />
       </body>
     </html>
